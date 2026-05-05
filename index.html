@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMN Ingegneria - Tools di calcolo</title>
+
+  <style>
+    :root {
+      --primary: #172033;
+      --primary-light: #26344f;
+      --background: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #5f6b7a;
+      --border: #d9dee7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #253552);
+      color: white;
+      padding: 46px 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 12px auto 0;
+      max-width: 760px;
+      font-size: 1.05rem;
+      color: #d8dee9;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .intro {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      margin-bottom: 34px;
+      border: 1px solid rgba(217,222,231,0.8);
+    }
+
+    .intro h2 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .intro p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .section-title {
+      margin: 36px 0 18px;
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      border: 1px solid rgba(217,222,231,0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.11);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-top: 0;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      width: fit-content;
+    }
+
+    .card a:hover {
+      background: var(--primary-light);
+    }
+
+    .disabled-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #e5e7eb;
+      color: #6b7280;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      width: fit-content;
+    }
+
+    .note {
+      margin-top: 34px;
+      padding: 18px 22px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      color: #7c2d12;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 26px 24px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6b7280;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 1.7rem;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 6px 8px;
+      }
+
+      main {
+        margin-top: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>DMN Ingegneria - Tools di calcolo</h1>
+    <p>
+      Raccolta di strumenti tecnici per il supporto alla progettazione strutturale,
+      geotecnica e infrastrutturale.
+    </p>
+  </header>
+
+  <nav>
+    <a href="#geotecnica">Geotecnica</a>
+    <a href="#cemento-armato">Cemento armato</a>
+    <a href="#acciaio">Acciaio</a>
+    <a href="#azioni">Azioni</a>
+  </nav>
+
+  <main>
+
+    <section class="intro">
+      <h2>Area strumenti</h2>
+      <p>
+        Questa pagina raccoglie tools di calcolo sviluppati per applicazioni di
+        ingegneria civile. Gli strumenti sono pensati come supporto operativo al
+        progettista e devono essere sempre utilizzati con adeguato controllo tecnico,
+        verifica critica dei risultati e confronto con le norme applicabili.
+      </p>
+    </section>
+
+    <h2 id="geotecnica" class="section-title">Geotecnica</h2>
+
+    <section class="grid">
+
+      <div class="card">
+        <div>
+          <h3>Palo soggetto a carichi orizzontali</h3>
+          <p>
+            Calcolo del comportamento di un palo mediante approccio alla Matlock-Reese,
+            con valutazione di spostamenti, rotazioni, tagli, momenti e reazioni del terreno.
+          </p>
+        </div>
+        <a href="palo_matlock_reese.html">Apri il tool</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Capacità portante assiale di un palo</h3>
+          <p>
+            Tool previsto per la valutazione della capacità portante per carichi assiali,
+            con stratigrafia, falda, attrito laterale e contributo di punta.
+          </p>
+        </div>
+        <span class="disabled-link">In preparazione</span>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Opere di sostegno</h3>
+          <p>
+            Area dedicata a spinte del terreno, verifiche di stabilità, paratie,
+            muri di sostegno e interazione terreno-struttura.
+          </p>
+        </div>
+        <span class="disabled-link">In preparazione</span>
+      </div>
+
+    </section>
+
+    <h2 id="cemento-armato" class="section-title">Strutture in cemento armato</h2>
+
+    <section class="grid">
+
+      <div class="card">
+        <div>
+          <h3>Pressoflessione deviata</h3>
+          <p>
+            Area prevista per la costruzione di domini di resistenza 2D e 3D
+            di sezioni rettangolari in calcestruzzo armato.
+          </p>
+        </div>
+        <span class="disabled-link">In preparazione</span>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Taglio e punzonamento</h3>
+          <p>
+            Area dedicata a verifiche di elementi in calcestruzzo armato soggetti
+            a taglio, punzonamento e azioni concentrate.
+          </p>
+        </div>
+        <span class="disabled-link">In preparazione</span>
+      </div>
+
+    </section>
+
+    <h2 id="acciaio" class="section-title">Strutture in acciaio</h2>
+
+    <section class="grid">
+
+      <div class="card">
+        <div>
+          <h3>Instabilità di aste compresse</h3>
+          <p>
+            Area prevista per verifiche di stabilità di elementi metallici compressi
+            e pressoinflessi.
+          </p>
+        </div>
+        <span class="disabled-link">In preparazione</span>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Collegamenti</h3>
+          <p>
+            Area dedicata a bullonature, saldature, piastre, tirafondi e dettagli
+            costruttivi.
+          </p>
+        </div>
+        <span class="disabled-link">In preparazione</span>
+      </div>
+
+    </section>
+
+    <h2 id="azioni" class="section-title">Azioni</h2>
+
+    <section class="grid">
+
+      <div class="card">
+        <div>
+          <h3>Vento, neve e sisma</h3>
+          <p>
+            Area prevista per strumenti di supporto alla determinazione delle azioni
+            sulle strutture.
+          </p>
+        </div>
+        <span class="disabled-link">In preparazione</span>
+      </div>
+
+    </section>
+
+    <div class="note">
+      Nota: i tools pubblicati in questa pagina sono strumenti di supporto alla progettazione.
+      I risultati devono essere verificati da un tecnico competente prima di qualsiasi utilizzo
+      progettuale o professionale.
+    </div>
+
+  </main>
+
+  <footer>
+    DMN Ingegneria - strumenti di supporto alla progettazione
+  </footer>
+
+</body>
+</html>

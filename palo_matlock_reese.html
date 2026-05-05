@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palo caricato orizzontalmente - Matlock-Reese lineare</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d0d5dd;
+      --accent: #2457c5;
+      --accent-soft: #eaf0ff;
+      --warn: #9a6700;
+      --warn-bg: #fff7d6;
+      --bad: #b42318;
+      --bad-bg: #ffe4e1;
+      --ok: #027a48;
+      --ok-bg: #dcfae6;
+      --code: #101828;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      padding: 22px 28px;
+      background: linear-gradient(135deg, #111827, #243b66);
+      color: white;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 1100px;
+      color: rgba(255,255,255,0.86);
+      font-size: 14px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid #eaecf0;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(16, 24, 40, 0.05);
+    }
+
+    .controls {
+      padding: 16px;
+      align-self: start;
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+    }
+
+    .section-title {
+      margin: 14px 0 10px;
+      padding-top: 12px;
+      border-top: 1px solid #eaecf0;
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 1fr 115px;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .field label {
+      font-size: 14px;
+    }
+
+    .field small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    input, select, button { font: inherit; }
+
+    input[type="number"], select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 9px;
+      background: white;
+      color: var(--text);
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+
+
+    .hidden { display: none !important; }
+
+    .field.wide {
+      grid-template-columns: 1fr;
+    }
+
+    .profile-note {
+      margin: 10px 0 6px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #eaecf0;
+      border-radius: 12px;
+      color: #475467;
+      font-size: 12px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+    }
+
+    button.secondary {
+      background: #eef2f7;
+      color: var(--text);
+    }
+
+    button:hover { filter: brightness(0.98); }
+
+    .content { display: grid; gap: 18px; }
+
+    .summary { padding: 16px; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .metric .value {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .metric .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .chart-card {
+      padding: 12px;
+      min-height: 470px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 2px 0 8px;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      color: #475467;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 22px;
+      height: 3px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .legend-swatch.free { background: #d92d20; }
+    .legend-swatch.embedded { background: #2457c5; }
+
+    .chart { width: 100%; height: 410px; }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .notes {
+      padding: 16px;
+      font-size: 13px;
+      color: #344054;
+    }
+
+    .notes h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .notes ul { margin: 8px 0 0 18px; padding: 0; }
+
+    .status {
+      margin-top: 12px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .status.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid rgba(2, 122, 72, 0.18);
+    }
+
+    .status.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(154, 103, 0, 0.20);
+    }
+
+    .status.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid rgba(180, 35, 24, 0.18);
+    }
+
+    .table-panel { padding: 16px; overflow: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 760px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eaecf0;
+      padding: 7px 8px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+
+    th {
+      background: #f8fafc;
+      color: #475467;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .formula {
+      font-family: Consolas, Monaco, ui-monospace, monospace;
+      background: #f8fafc;
+      color: var(--code);
+      border: 1px solid #eaecf0;
+      border-radius: 12px;
+      padding: 10px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 1050px) {
+      main { grid-template-columns: 1fr; }
+      .controls { position: static; max-height: none; }
+      .charts { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    }
+
+    @media print {
+      body { background: white; }
+      main { display: block; }
+      .controls, .buttons, .table-panel { display: none; }
+      .panel { box-shadow: none; margin-bottom: 14px; break-inside: avoid; }
+      .charts { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Palo soggetto a carico orizzontale — modello Matlock-Reese lineare semplificato</h1>
+    <p>
+      Trave di Eulero-Bernoulli su molle Winkler lineari con rigidezza crescente con la profondità.
+      Qui z è la coordinata verticale misurata dal piano campagna: z=0 al piano campagna, z&gt;0 nel terreno, z&lt;0 nel tratto fuori terra. y(z) è lo spostamento orizzontale del palo alla quota/profondità z.
+      La reazione del terreno per unità di lunghezza, presente solo per z≥0, è assunta pari a p(z)=a<sub>h</sub>·z·B·y(z), con terreno unico, orizzontale, senza falda e piccoli spostamenti.
+    </p>
+  </header>
+
+  <main>
+    <aside class="panel controls">
+      <div class="section-title">Tipologia e sezione del palo</div>
+
+      <div class="field">
+        <label for="pileType">Tipo di palo <small>gli input visibili cambiano in funzione della scelta</small></label>
+        <select id="pileType">
+          <option value="ca">palo circolare in calcestruzzo armato</option>
+          <option value="steel">palo/profilo metallico infisso</option>
+          <option value="generic">elemento generico con E, J e B manuali</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="L">Lunghezza infissa L <small>m sotto il piano campagna</small></label>
+        <input id="L" type="number" value="20" min="1" step="0.5">
+      </div>
+
+      <div class="field mode-ca">
+        <label for="Dca">Diametro palo D <small>m; usato anche come larghezza efficace B</small></label>
+        <input id="Dca" type="number" value="1.00" min="0.05" step="0.05">
+      </div>
+
+      <div class="field mode-ca">
+        <label for="Eca">Modulo elastico calcestruzzo E <small>GPa</small></label>
+        <input id="Eca" type="number" value="30" min="1" step="1">
+      </div>
+
+      <div class="field mode-ca">
+        <label for="Jca">Momento d’inerzia J <small>m⁴; per sezione circolare piena J=πD⁴/64, ma resta modificabile</small></label>
+        <input id="Jca" type="number" value="0.04909" min="0.0000001" step="0.0001">
+      </div>
+
+      <div class="field mode-ca">
+        <label for="ejFactorCa">Coeff. fessurazione / riduzione EJ <small>1 = sezione non ridotta; valori minori riducono EJ</small></label>
+        <input id="ejFactorCa" type="number" value="0.50" min="0.05" max="1.50" step="0.05">
+      </div>
+
+      <div class="profile-note mode-ca">
+        Per il palo circolare in c.a. il programma assume B=D. Se modifichi il diametro, J viene aggiornato automaticamente con la formula della sezione circolare piena; puoi comunque sovrascriverlo manualmente.
+      </div>
+
+      <div class="field mode-steel">
+        <label for="steelFamily">Famiglia profilo metallico <small>profilario incorporato</small></label>
+        <select id="steelFamily">
+          <option value="HEA">HEA</option>
+          <option value="HEB">HEB</option>
+          <option value="IPE">IPE</option>
+          <option value="CHS">tubo tondo cavo CHS</option>
+        </select>
+      </div>
+
+      <div class="field mode-steel">
+        <label for="steelProfile">Profilo <small>scegli profilo/dimensione</small></label>
+        <select id="steelProfile"></select>
+      </div>
+
+      <div class="field mode-steel mode-steel-open">
+        <label for="steelAxis">Asse e larghezza efficace <small>J e B vengono proposti dal profilario</small></label>
+        <select id="steelAxis">
+          <option value="strong">asse forte: usa Jx e B = larghezza ala b</option>
+          <option value="weak">asse debole: usa Jy e B = altezza h</option>
+        </select>
+      </div>
+
+      <div class="field mode-steel">
+        <label for="Esteel">Modulo elastico acciaio E <small>GPa</small></label>
+        <input id="Esteel" type="number" value="210" min="50" step="1">
+      </div>
+
+      <div class="field mode-steel">
+        <label for="Bsteel">Larghezza efficace B <small>m; proposta dal profilo, modificabile</small></label>
+        <input id="Bsteel" type="number" value="0.30" min="0.01" step="0.01">
+      </div>
+
+      <div class="field mode-steel">
+        <label for="Jsteel">Momento d’inerzia J <small>m⁴; proposto dal profilo, modificabile</small></label>
+        <input id="Jsteel" type="number" value="0.000251" min="0.000000001" step="0.000001">
+      </div>
+
+      <div class="profile-note mode-steel" id="steelInfo">
+        Per i profili metallici il fattore di fessurazione non è richiesto: il calcolo usa EJ=E·J. B e J restano modificabili perché l’orientamento reale del profilo rispetto alla spinta del terreno va sempre controllato.
+      </div>
+
+      <div class="field mode-generic">
+        <label for="Bgeneric">Larghezza efficace B o D <small>m; dimensione che spinge sul terreno, normale al carico</small></label>
+        <input id="Bgeneric" type="number" value="1.00" min="0.01" step="0.05">
+      </div>
+
+      <div class="field mode-generic">
+        <label for="Egeneric">Modulo elastico E <small>GPa; inserito manualmente</small></label>
+        <input id="Egeneric" type="number" value="30" min="1" step="1">
+      </div>
+
+      <div class="field mode-generic">
+        <label for="Jgeneric">Momento d’inerzia flessionale J <small>m⁴; asse coerente con la direzione del carico</small></label>
+        <input id="Jgeneric" type="number" value="0.04909" min="0.0000001" step="0.0001">
+      </div>
+
+      <div class="field mode-generic">
+        <label for="ejFactorGeneric">Fattore riduzione EJ <small>1 = rigidezza intera; &lt;1 per riduzioni/danneggiamento</small></label>
+        <input id="ejFactorGeneric" type="number" value="1.00" min="0.05" max="1.50" step="0.05">
+      </div>
+
+      <div class="section-title">Terreno: Matlock-Reese lineare</div>
+
+      <div class="field">
+        <label for="nh">Coefficiente a<sub>h</sub> <small>MN/m⁴ nella forma p=a<sub>h</sub>·z·B·y; se usi n<sub>h</sub> già “compatto”, poni B=1</small></label>
+        <input id="nh" type="number" value="7" min="0.01" step="0.5">
+      </div>
+
+      <div class="field">
+        <label for="preset">Preset indicativi a<sub>h</sub> <small>orientativi; equivalenti ai valori n<sub>h</sub> per B=1 m</small></label>
+        <select id="preset">
+          <option value="">manuale</option>
+          <option value="2.0">sabbia asciutta sciolta ≈ 2</option>
+          <option value="6.0">sabbia asciutta media ≈ 6</option>
+          <option value="16.0">sabbia asciutta densa ≈ 16</option>
+          <option value="1.2">sabbia immersa sciolta ≈ 1.2</option>
+          <option value="4.0">sabbia immersa media ≈ 4</option>
+          <option value="10.5">sabbia immersa densa ≈ 10.5</option>
+        </select>
+      </div>
+
+      <div class="section-title">Azioni in testa</div>
+
+      <div class="field">
+        <label for="H">Forza orizzontale H <small>kN, positiva verso +y</small></label>
+        <input id="H" type="number" value="500" step="10">
+      </div>
+
+      <div class="field">
+        <label for="ecc">Eccentricità e <small>m; negativa se la sommità/punto di applicazione del carico è sopra il piano campagna</small></label>
+        <input id="ecc" type="number" value="-0.50" step="0.05">
+      </div>
+
+      <div class="field">
+        <label for="Madd">Momento applicato <small>kNm; se e&lt;0 è applicato in sommità al tratto fuori terra; negativo se tende le fibre verso sinistra del palo</small></label>
+        <input id="Madd" type="number" value="0" step="10">
+      </div>
+
+      <div class="section-title">Vincoli e discretizzazione</div>
+
+      <div class="field">
+        <label for="headCondition">Condizione in testa <small>di norma libera per palo singolo caricato</small></label>
+        <select id="headCondition">
+          <option value="free">testa libera</option>
+          <option value="rotFixed">rotazione bloccata, spostamento libero</option>
+          <option value="transFixed">spostamento bloccato, rotazione libera</option>
+          <option value="fixed">testa incastrata</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="nEl">Numero elementi FEM <small>consigliato 80-150</small></label>
+        <input id="nEl" type="number" value="100" min="10" max="300" step="10">
+      </div>
+
+      <div class="buttons">
+        <button id="runBtn">Calcola</button>
+        <button id="csvBtn" class="secondary">Scarica CSV</button>
+      </div>
+
+      <div id="inputStatus" class="status ok">Pronto.</div>
+    </aside>
+
+    <section class="content">
+      <div class="panel summary">
+        <div class="summary-grid">
+          <div class="metric">
+            <div class="label">Spostamento testa</div>
+            <div class="value" id="mY0">—</div>
+            <div class="sub">mm</div>
+          </div>
+          <div class="metric">
+            <div class="label">Rotazione testa</div>
+            <div class="value" id="mT0">—</div>
+            <div class="sub">mrad</div>
+          </div>
+          <div class="metric">
+            <div class="label">Momento max |M|</div>
+            <div class="value" id="mMmax">—</div>
+            <div class="sub" id="mMmaxZ">kNm</div>
+          </div>
+          <div class="metric">
+            <div class="label">Taglio max |V|</div>
+            <div class="value" id="mVmax">—</div>
+            <div class="sub" id="mVmaxZ">kN</div>
+          </div>
+          <div class="metric">
+            <div class="label">Lunghezza caratteristica T</div>
+            <div class="value" id="mTchar">—</div>
+            <div class="sub" id="mLratio">m</div>
+          </div>
+        </div>
+        <div id="calcStatus" class="status ok">Esegui il calcolo.</div>
+      </div>
+
+      <div class="charts">
+        <div class="panel chart-card">
+          <div class="chart-header"><div class="chart-title">Deformata y(z) [mm]</div><div class="chart-legend"><span class="legend-item"><span class="legend-swatch free"></span>fuori terra</span><span class="legend-item"><span class="legend-swatch embedded"></span>porzione nel terreno</span></div></div>
+          <div id="chartY" class="chart"></div>
+        </div>
+        <div class="panel chart-card">
+          <div class="chart-header"><div class="chart-title">Rotazione θ(z) [mrad]</div><div class="chart-legend"><span class="legend-item"><span class="legend-swatch free"></span>fuori terra</span><span class="legend-item"><span class="legend-swatch embedded"></span>porzione nel terreno</span></div></div>
+          <div id="chartTheta" class="chart"></div>
+        </div>
+        <div class="panel chart-card">
+          <div class="chart-header"><div class="chart-title">Taglio V(z) [kN]</div><div class="chart-legend"><span class="legend-item"><span class="legend-swatch free"></span>fuori terra</span><span class="legend-item"><span class="legend-swatch embedded"></span>porzione nel terreno</span></div></div>
+          <div id="chartV" class="chart"></div>
+        </div>
+        <div class="panel chart-card">
+          <div class="chart-header"><div class="chart-title">Momento M(z) [kNm]</div><div class="chart-legend"><span class="legend-item"><span class="legend-swatch free"></span>fuori terra</span><span class="legend-item"><span class="legend-swatch embedded"></span>porzione nel terreno</span></div></div>
+          <div id="chartM" class="chart"></div>
+        </div>
+      </div>
+
+      <div class="panel notes">
+        <h2>Modello adottato e limiti</h2>
+        <div class="formula">
+          EJ<sub>eff</sub> · y''''(z) + p(z) = 0 &nbsp;&nbsp; con &nbsp;&nbsp; p(z)=a<sub>h</sub> · z · B · y(z)=n<sub>h,eq</sub> · z · y(z)
+        </div>
+        <ul>
+          <li>z è la coordinata misurata dal piano campagna: z=0 al piano campagna, z&gt;0 nel terreno e z&lt;0 nel tratto fuori terra; y(z) è lo spostamento orizzontale del palo; θ(z)=dy/dz è la rotazione.</li>
+          <li>B è la larghezza efficace che lavora contro il terreno. Per un palo circolare in c.a. il programma pone B=D; per un profilo metallico infisso B è la dimensione efficace proposta dal profilario e resta modificabile.</li>
+          <li>Per il c.a. il programma usa EJ<sub>eff</sub>=E·J·coefficiente di fessurazione. Per il palo metallico usa EJ=E·J, senza coefficiente di fessurazione. Nel caso generico usa EJ<sub>eff</sub>=E·J·fattore.</li>
+          <li>Per HEA, HEB e IPE puoi scegliere asse forte o debole. Il programma propone J e B coerenti con la scelta, ma l’orientamento effettivo del profilo in opera deve essere verificato dal progettista.</li>
+          <li>I valori dei profilati metallici sono incorporati come ausilio di calcolo preliminare. Per uso esecutivo vanno sempre controllati con il profilario ufficiale del produttore o con la norma di prodotto applicabile.</li>
+          <li>Il terreno è rappresentato con molle orizzontali lineari indipendenti solo nel tratto infisso. Per il nodo i nel terreno: K<sub>i</sub>=a<sub>h</sub>·B·z<sub>i</sub>·L<sub>trib,i</sub>. Nel tratto fuori terra la reazione del terreno è nulla.</li>
+          <li>Se e&lt;0, il programma aggiunge fisicamente il tratto di palo fuori terra di altezza |e|, senza molle di terreno, e applica H e M<sub>applicato</sub> in sommità. Se e=0, H e M<sub>applicato</sub> sono applicati al piano campagna. Se e&gt;0, non viene creato un tratto fuori terra e l’eccentricità positiva è trattata come momento equivalente H·e al piano campagna.</li>
+          <li>La rigidezza del terreno è nulla al piano campagna, assente nel tratto fuori terra, e cresce linearmente con z nel terreno. Questo è coerente con la forma semplificata Matlock-Reese, ma non sostituisce una modellazione p-y non lineare.</li>
+          <li>La punta è sempre libera nel calcolo flessionale/orizzontale. Il modello non contiene gradi di libertà verticali: l’eventuale vincolo alla traslazione verticale non entra in questa verifica.</li>
+          <li>Non sono considerati falda, stratigrafia, plasticizzazione, carico assiale, effetti P-Δ, interazione di gruppo, degrado ciclico o fessurazione calcolata automaticamente.</li>
+          <li>Convenzione dei segni: H è positivo verso +y; e è negativa sopra il piano campagna; il momento applicato è negativo se tende le fibre verso sinistra del palo. Con H positivo applicato sopra il piano campagna, il tratto fuori terra genera al piano campagna un momento equivalente negativo pari a circa H·e, a cui si somma il momento applicato.</li>
+        </ul>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="chart-title">Risultati nodali principali</div>
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>z [m]<br><span style="font-weight:400;color:#667085">negativo fuori terra</span></th>
+              <th>y [mm]</th>
+              <th>θ [mrad]</th>
+              <th>V [kN]</th>
+              <th>M [kNm]</th>
+              <th>p terreno [kN/m]</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let lastResults = null;
+
+    const STEEL_CATALOG = {
+      IPE: [
+        {name:"IPE 80", h:80, b:46, Jx_cm4:80.1, Jy_cm4:8.49},
+        {name:"IPE 100", h:100, b:55, Jx_cm4:171, Jy_cm4:15.9},
+        {name:"IPE 120", h:120, b:64, Jx_cm4:318, Jy_cm4:27.7},
+        {name:"IPE 140", h:140, b:73, Jx_cm4:541, Jy_cm4:44.9},
+        {name:"IPE 160", h:160, b:82, Jx_cm4:869, Jy_cm4:68.3},
+        {name:"IPE 180", h:180, b:91, Jx_cm4:1320, Jy_cm4:101},
+        {name:"IPE 200", h:200, b:100, Jx_cm4:1787, Jy_cm4:134},
+        {name:"IPE 220", h:220, b:110, Jx_cm4:2827, Jy_cm4:222},
+        {name:"IPE 240", h:240, b:120, Jx_cm4:3708, Jy_cm4:288},
+        {name:"IPE 270", h:270, b:135, Jx_cm4:5607, Jy_cm4:411},
+        {name:"IPE 300", h:300, b:150, Jx_cm4:7773, Jy_cm4:564},
+        {name:"IPE 330", h:330, b:160, Jx_cm4:11623, Jy_cm4:821},
+        {name:"IPE 360", h:360, b:170, Jx_cm4:14886, Jy_cm4:984},
+        {name:"IPE 400", h:400, b:180, Jx_cm4:23397, Jy_cm4:1460},
+        {name:"IPE 450", h:450, b:190, Jx_cm4:33149, Jy_cm4:1718},
+        {name:"IPE 500", h:500, b:200, Jx_cm4:43947, Jy_cm4:2004},
+        {name:"IPE 550", h:550, b:210, Jx_cm4:61820, Jy_cm4:2477},
+        {name:"IPE 600", h:600, b:220, Jx_cm4:91599, Jy_cm4:3557}
+      ],
+      HEA: [
+        {name:"HEA 100", h:96, b:100, Jx_cm4:349, Jy_cm4:134},
+        {name:"HEA 120", h:114, b:120, Jx_cm4:606, Jy_cm4:231},
+        {name:"HEA 140", h:133, b:140, Jx_cm4:1030, Jy_cm4:389},
+        {name:"HEA 160", h:152, b:160, Jx_cm4:1731, Jy_cm4:683},
+        {name:"HEA 180", h:171, b:180, Jx_cm4:2508, Jy_cm4:972},
+        {name:"HEA 200", h:190, b:200, Jx_cm4:3571, Jy_cm4:1334},
+        {name:"HEA 220", h:210, b:220, Jx_cm4:4861, Jy_cm4:1775},
+        {name:"HEA 240", h:230, b:240, Jx_cm4:7433, Jy_cm4:2766},
+        {name:"HEA 260", h:250, b:260, Jx_cm4:9614, Jy_cm4:3516},
+        {name:"HEA 280", h:270, b:280, Jx_cm4:12183, Jy_cm4:4391},
+        {name:"HEA 300", h:290, b:300, Jx_cm4:18204, Jy_cm4:6751},
+        {name:"HEA 320", h:310, b:300, Jx_cm4:21427, Jy_cm4:6752},
+        {name:"HEA 340", h:330, b:300, Jx_cm4:25889, Jy_cm4:7202},
+        {name:"HEA 360", h:350, b:300, Jx_cm4:35193, Jy_cm4:9003},
+        {name:"HEA 400", h:390, b:300, Jx_cm4:44683, Jy_cm4:9003},
+        {name:"HEA 450", h:440, b:300, Jx_cm4:63720, Jy_cm4:9470},
+        {name:"HEA 500", h:490, b:300, Jx_cm4:86970, Jy_cm4:10370},
+        {name:"HEA 550", h:540, b:300, Jx_cm4:111900, Jy_cm4:10820},
+        {name:"HEA 600", h:590, b:300, Jx_cm4:141200, Jy_cm4:11270}
+      ],
+      HEB: [
+        {name:"HEB 100", h:100, b:100, Jx_cm4:450, Jy_cm4:167},
+        {name:"HEB 120", h:120, b:120, Jx_cm4:795, Jy_cm4:288},
+        {name:"HEB 140", h:140, b:140, Jx_cm4:1484, Jy_cm4:549},
+        {name:"HEB 160", h:160, b:160, Jx_cm4:2275, Jy_cm4:820},
+        {name:"HEB 180", h:180, b:180, Jx_cm4:3911, Jy_cm4:1459},
+        {name:"HEB 200", h:200, b:200, Jx_cm4:5554, Jy_cm4:2001},
+        {name:"HEB 220", h:220, b:220, Jx_cm4:7518, Jy_cm4:2664},
+        {name:"HEB 240", h:240, b:240, Jx_cm4:10400, Jy_cm4:3688},
+        {name:"HEB 260", h:260, b:260, Jx_cm4:15898, Jy_cm4:5861},
+        {name:"HEB 280", h:280, b:280, Jx_cm4:20117, Jy_cm4:7319},
+        {name:"HEB 300", h:300, b:300, Jx_cm4:25025, Jy_cm4:9002},
+        {name:"HEB 320", h:320, b:300, Jx_cm4:30820, Jy_cm4:9240},
+        {name:"HEB 340", h:340, b:300, Jx_cm4:36660, Jy_cm4:9690},
+        {name:"HEB 360", h:360, b:300, Jx_cm4:43190, Jy_cm4:10140},
+        {name:"HEB 400", h:400, b:300, Jx_cm4:57680, Jy_cm4:10820},
+        {name:"HEB 450", h:450, b:300, Jx_cm4:79890, Jy_cm4:11720},
+        {name:"HEB 500", h:500, b:300, Jx_cm4:107200, Jy_cm4:12620},
+        {name:"HEB 550", h:550, b:300, Jx_cm4:136700, Jy_cm4:13080},
+        {name:"HEB 600", h:600, b:300, Jx_cm4:171000, Jy_cm4:13530}
+      ],
+      CHS: []
+    };
+
+    function buildChsCatalog() {
+      const diameters = [88.9, 101.6, 114.3, 139.7, 168.3, 193.7, 219.1, 244.5, 273.0, 323.9, 355.6, 406.4, 457.0, 508.0, 610.0];
+      const thicknesses = [4, 5, 6.3, 8, 10, 12.5, 16, 20, 25];
+      const out = [];
+      for (const D of diameters) {
+        for (const t of thicknesses) {
+          if (t < D / 8 && t <= 25) {
+            const Dm = D / 1000;
+            const dm = (D - 2*t) / 1000;
+            const J = Math.PI / 64 * (Math.pow(Dm, 4) - Math.pow(dm, 4));
+            out.push({ name: `CHS Ø${D.toFixed(D % 1 === 0 ? 0 : 1)}x${t} mm`, D, t, h:D, b:D, J_m4:J, Jx_cm4:J/1e-8, Jy_cm4:J/1e-8 });
+          }
+        }
+      }
+      return out;
+    }
+    STEEL_CATALOG.CHS = buildChsCatalog();
+
+    function cm4ToM4(v) { return v * 1e-8; }
+
+    function selectedSteelProfile() {
+      const family = document.getElementById("steelFamily").value;
+      const idx = Number(document.getElementById("steelProfile").value || 0);
+      return STEEL_CATALOG[family][idx];
+    }
+
+    function populateSteelProfiles() {
+      const family = document.getElementById("steelFamily").value;
+      const select = document.getElementById("steelProfile");
+      const profiles = STEEL_CATALOG[family];
+      select.innerHTML = "";
+      profiles.forEach((p, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        if (family === "CHS") opt.textContent = p.name;
+        else opt.textContent = `${p.name} — h=${p.h} mm, b=${p.b} mm`;
+        select.appendChild(opt);
+      });
+      if (family === "CHS") select.value = Math.min(10, profiles.length - 1);
+      else select.value = Math.min(8, profiles.length - 1);
+      applySteelProfile();
+    }
+
+    function applySteelProfile() {
+      const family = document.getElementById("steelFamily").value;
+      const p = selectedSteelProfile();
+      if (!p) return;
+      const openAxisField = document.querySelector(".mode-steel-open");
+      if (openAxisField) openAxisField.classList.toggle("hidden", family === "CHS");
+      let Jm4, Bm, desc;
+      if (family === "CHS") {
+        Jm4 = p.J_m4;
+        Bm = p.D / 1000;
+        desc = `${p.name}: B=D=${(p.D/1000).toFixed(3)} m; J=${Jm4.toExponential(4)} m⁴.`;
+      } else {
+        const axis = document.getElementById("steelAxis").value;
+        if (axis === "strong") {
+          Jm4 = cm4ToM4(p.Jx_cm4);
+          Bm = p.b / 1000;
+          desc = `${p.name}: asse forte Jx=${p.Jx_cm4.toLocaleString('it-IT')} cm⁴; B=b=${(p.b/1000).toFixed(3)} m.`;
+        } else {
+          Jm4 = cm4ToM4(p.Jy_cm4);
+          Bm = p.h / 1000;
+          desc = `${p.name}: asse debole Jy=${p.Jy_cm4.toLocaleString('it-IT')} cm⁴; B=h=${(p.h/1000).toFixed(3)} m.`;
+        }
+      }
+      document.getElementById("Bsteel").value = Bm.toPrecision(5);
+      document.getElementById("Jsteel").value = Jm4.toPrecision(6);
+      document.getElementById("steelInfo").textContent = desc + " I valori vengono proposti dal profilario incorporato e possono essere corretti manualmente.";
+    }
+
+    function updateCAJFromD(force = false) {
+      const D = Number(document.getElementById("Dca").value);
+      if (!isFinite(D) || D <= 0) return;
+      const J = Math.PI * Math.pow(D, 4) / 64;
+      const jInput = document.getElementById("Jca");
+      if (force || document.activeElement.id !== "Jca") jInput.value = J.toPrecision(6);
+    }
+
+    function updateModeVisibility() {
+      const type = document.getElementById("pileType").value;
+      document.querySelectorAll(".mode-ca").forEach(el => el.classList.toggle("hidden", type !== "ca"));
+      document.querySelectorAll(".mode-steel").forEach(el => el.classList.toggle("hidden", type !== "steel"));
+      document.querySelectorAll(".mode-generic").forEach(el => el.classList.toggle("hidden", type !== "generic"));
+      if (type === "ca") updateCAJFromD(false);
+      if (type === "steel") applySteelProfile();
+    }
+
+    function fmt(x, digits = 3) {
+      if (!isFinite(x)) return "—";
+      const ax = Math.abs(x);
+      if (ax >= 1000) return x.toFixed(0);
+      if (ax >= 100) return x.toFixed(1);
+      if (ax >= 10) return x.toFixed(2);
+      return x.toFixed(digits);
+    }
+
+    function getNumber(id) {
+      const v = Number(document.getElementById(id).value);
+      if (!isFinite(v)) throw new Error("Valore non valido: " + id);
+      return v;
+    }
+
+    function addToMatrix(K, i, j, val) { K[i][j] += val; }
+
+    function createMatrix(n) {
+      const A = new Array(n);
+      for (let i = 0; i < n; i++) A[i] = new Float64Array(n);
+      return A;
+    }
+
+    function applyZeroConstraint(K, F, dof) {
+      const n = F.length;
+      for (let j = 0; j < n; j++) K[dof][j] = 0;
+      for (let i = 0; i < n; i++) K[i][dof] = 0;
+      K[dof][dof] = 1;
+      F[dof] = 0;
+    }
+
+    function solveLinearSystem(A, b) {
+      const n = b.length;
+      const M = A.map(row => Float64Array.from(row));
+      const x = Float64Array.from(b);
+
+      for (let k = 0; k < n; k++) {
+        let pivot = k;
+        let maxVal = Math.abs(M[k][k]);
+        for (let i = k + 1; i < n; i++) {
+          const val = Math.abs(M[i][k]);
+          if (val > maxVal) { maxVal = val; pivot = i; }
+        }
+
+        if (maxVal < 1e-12) {
+          throw new Error("Matrice singolare o quasi singolare. Controllare vincoli, lunghezza palo e rigidezza terreno.");
+        }
+
+        if (pivot !== k) {
+          const tmpRow = M[k]; M[k] = M[pivot]; M[pivot] = tmpRow;
+          const tmpVal = x[k]; x[k] = x[pivot]; x[pivot] = tmpVal;
+        }
+
+        const diag = M[k][k];
+        for (let j = k; j < n; j++) M[k][j] /= diag;
+        x[k] /= diag;
+
+        for (let i = 0; i < n; i++) {
+          if (i === k) continue;
+          const factor = M[i][k];
+          if (Math.abs(factor) < 1e-20) continue;
+          for (let j = k; j < n; j++) M[i][j] -= factor * M[k][j];
+          x[i] -= factor * x[k];
+        }
+      }
+      return x;
+    }
+
+    function calculate() {
+      const L = getNumber("L"); // lunghezza infissa sotto il piano campagna
+      const pileType = document.getElementById("pileType").value;
+      let B, E_GPa, J, ejFactor, sectionDescription;
+
+      if (pileType === "ca") {
+        B = getNumber("Dca");
+        E_GPa = getNumber("Eca");
+        J = getNumber("Jca");
+        ejFactor = getNumber("ejFactorCa");
+        sectionDescription = "palo circolare in c.a., D=" + fmt(B, 3) + " m";
+      } else if (pileType === "steel") {
+        B = getNumber("Bsteel");
+        E_GPa = getNumber("Esteel");
+        J = getNumber("Jsteel");
+        ejFactor = 1.0;
+        const p = selectedSteelProfile();
+        sectionDescription = p ? p.name : "profilo metallico";
+      } else {
+        B = getNumber("Bgeneric");
+        E_GPa = getNumber("Egeneric");
+        J = getNumber("Jgeneric");
+        ejFactor = getNumber("ejFactorGeneric");
+        sectionDescription = "elemento generico";
+      }
+
+      const ah_MNm4 = getNumber("nh");
+      const H = getNumber("H");
+      const ecc = getNumber("ecc");
+      const Madd = getNumber("Madd");
+      let nElEmb = Math.round(getNumber("nEl"));
+
+      if (L <= 0 || B <= 0 || E_GPa <= 0 || J <= 0 || ejFactor <= 0 || ah_MNm4 <= 0) {
+        throw new Error("L, B/D, E, J, eventuale fattore EJ e a_h devono essere positivi.");
+      }
+      if (nElEmb < 10) nElEmb = 10;
+      if (nElEmb > 300) nElEmb = 300;
+
+      // Convenzione: e < 0 significa punto di applicazione del carico sopra il piano campagna.
+      // In tal caso si modella fisicamente il tratto fuori terra, privo di reazione del terreno.
+      // Per e = 0 le azioni sono applicate al piano campagna. Per e > 0 non si crea tratto fuori terra:
+      // l'eccentricità positiva è mantenuta come momento equivalente al piano campagna.
+      const hFree = ecc < 0 ? -ecc : 0;
+      let nElFree = 0;
+      if (hFree > 1e-9) {
+        nElFree = Math.max(2, Math.round(nElEmb * hFree / Math.max(L, 0.1)));
+        nElFree = Math.min(nElFree, 60);
+      }
+
+      const coords = [];
+      if (nElFree > 0) {
+        for (let i = 0; i <= nElFree; i++) coords.push(-hFree + hFree * i / nElFree);
+        for (let i = 1; i <= nElEmb; i++) coords.push(L * i / nElEmb);
+      } else {
+        for (let i = 0; i <= nElEmb; i++) coords.push(L * i / nElEmb);
+      }
+
+      const nNode = coords.length;
+      const nElTotal = nNode - 1;
+      const groundIndex = nElFree;
+      const ndof = 2 * nNode;
+      const E = E_GPa * 1e6; // kN/m²
+      const EJ = E * J * ejFactor; // kN·m²
+      const ah = ah_MNm4 * 1000.0; // kN/m⁴ nella forma p=a_h*z*B*y
+      const nhEq = ah * B; // kN/m³ nella forma compatta p=n_h,eq*z*y
+
+      const K = createMatrix(ndof);
+      const F = new Float64Array(ndof);
+
+      for (let el = 0; el < nElTotal; el++) {
+        const Le = coords[el + 1] - coords[el];
+        const Le2 = Le * Le;
+        const Le3 = Le2 * Le;
+        const ke = [
+          [ 12*EJ/Le3,  6*EJ/Le2, -12*EJ/Le3,  6*EJ/Le2],
+          [  6*EJ/Le2,  4*EJ/Le,   -6*EJ/Le2,  2*EJ/Le],
+          [-12*EJ/Le3, -6*EJ/Le2,  12*EJ/Le3, -6*EJ/Le2],
+          [  6*EJ/Le2,  2*EJ/Le,   -6*EJ/Le2,  4*EJ/Le]
+        ];
+        const dofs = [2*el, 2*el+1, 2*(el+1), 2*(el+1)+1];
+        for (let a = 0; a < 4; a++) {
+          for (let b = 0; b < 4; b++) addToMatrix(K, dofs[a], dofs[b], ke[a][b]);
+        }
+      }
+
+      for (let i = 0; i < nNode; i++) {
+        const z = coords[i];
+        let tributary = 0;
+        if (z >= -1e-12) {
+          if (i > 0 && coords[i - 1] >= -1e-12) tributary += (coords[i] - coords[i - 1]) / 2;
+          if (i < nNode - 1 && coords[i + 1] >= -1e-12) tributary += (coords[i + 1] - coords[i]) / 2;
+        }
+        const zSoil = Math.max(z, 0);
+        const kNode = nhEq * zSoil * tributary; // kN/m; molla nodale orizzontale solo nel terreno
+        K[2*i][2*i] += kNode;
+      }
+
+      const loadAtTop = hFree > 1e-9;
+      const Mload = loadAtTop ? Madd : (H * ecc + Madd);
+      F[0] += H;
+      F[1] += Mload;
+
+      const head = document.getElementById("headCondition").value;
+      const constrained = [];
+      if (head === "rotFixed") constrained.push(1);
+      if (head === "transFixed") constrained.push(0);
+      if (head === "fixed") constrained.push(0, 1);
+      const lastY = 2 * (nNode - 1);
+      const lastTheta = lastY + 1;
+      // Punta sempre libera nel modello flessionale/orizzontale.
+      constrained.forEach(dof => applyZeroConstraint(K, F, dof));
+
+      const u = solveLinearSystem(K, F);
+      const nodes = [];
+      for (let i = 0; i < nNode; i++) {
+        const z = coords[i];
+        const y = u[2*i];
+        const theta = u[2*i+1];
+        const p = z >= 0 ? nhEq * z * y : 0;
+        nodes.push({ z, y, theta, p, zone: z < -1e-12 ? "fuori terra" : "infisso" });
+      }
+
+      const samples = [];
+      const samplePerElement = 4;
+      for (let el = 0; el < nElTotal; el++) {
+        const Le = coords[el + 1] - coords[el];
+        const y1 = u[2*el];
+        const t1 = u[2*el+1];
+        const y2 = u[2*(el+1)];
+        const t2 = u[2*(el+1)+1];
+        for (let j = 0; j <= samplePerElement; j++) {
+          if (el > 0 && j === 0) continue;
+          const r = j / samplePerElement;
+          const z = coords[el] + r * Le;
+          const N1 = 1 - 3*r*r + 2*r*r*r;
+          const N2 = Le * (r - 2*r*r + r*r*r);
+          const N3 = 3*r*r - 2*r*r*r;
+          const N4 = Le * (-r*r + r*r*r);
+          const dN1 = (-6*r + 6*r*r) / Le;
+          const dN2 = 1 - 4*r + 3*r*r;
+          const dN3 = (6*r - 6*r*r) / Le;
+          const dN4 = -2*r + 3*r*r;
+          const d2N1 = (-6 + 12*r) / (Le*Le);
+          const d2N2 = (-4 + 6*r) / Le;
+          const d2N3 = (6 - 12*r) / (Le*Le);
+          const d2N4 = (-2 + 6*r) / Le;
+          const d3N1 = 12 / (Le*Le*Le);
+          const d3N2 = 6 / (Le*Le);
+          const d3N3 = -12 / (Le*Le*Le);
+          const d3N4 = 6 / (Le*Le);
+          const y = N1*y1 + N2*t1 + N3*y2 + N4*t2;
+          const theta = dN1*y1 + dN2*t1 + dN3*y2 + dN4*t2;
+          const curv = d2N1*y1 + d2N2*t1 + d2N3*y2 + d2N4*t2;
+          const third = d3N1*y1 + d3N2*t1 + d3N3*y2 + d3N4*t2;
+          const M = -EJ * curv;
+          const V = EJ * third;
+          const p = z >= 0 ? nhEq * z * y : 0;
+          samples.push({ z, y, theta, M, V, p, y_mm: y * 1000, theta_mrad: theta * 1000, zone: z < -1e-12 ? "fuori terra" : "infisso" });
+        }
+      }
+
+      let maxM = { val: 0, z: 0 };
+      let maxV = { val: 0, z: 0 };
+      let maxY = { val: 0, z: 0 };
+      let maxTheta = { val: 0, z: 0 };
+      samples.forEach(s => {
+        if (Math.abs(s.M) > Math.abs(maxM.val)) maxM = { val: s.M, z: s.z };
+        if (Math.abs(s.V) > Math.abs(maxV.val)) maxV = { val: s.V, z: s.z };
+        if (Math.abs(s.y) > Math.abs(maxY.val)) maxY = { val: s.y, z: s.z };
+        if (Math.abs(s.theta) > Math.abs(maxTheta.val)) maxTheta = { val: s.theta, z: s.z };
+      });
+
+      const yGround = u[2*groundIndex];
+      const thetaGround = u[2*groundIndex + 1];
+      const T = Math.pow(EJ / nhEq, 1 / 5);
+      const Lratio = L / T;
+      const M0eq = H * ecc + Madd;
+      lastResults = {
+        pileType, sectionDescription, L, hFree, zTop: coords[0], B, E_GPa, J, ejFactor,
+        ah_MNm4, H, ecc, Madd, Mload, M0: M0eq, loadAtTop,
+        nEl: nElEmb, nElFree, nElTotal, EJ, ah, nhEq, T, Lratio,
+        nodes, samples, maxM, maxV, maxY, maxTheta,
+        y0: u[0], theta0: u[1], yGround, thetaGround,
+        yTip: u[lastY], thetaTip: u[lastTheta], head, groundIndex
+      };
+      updateUI(lastResults);
+    }
+
+    function updateUI(r) {
+      document.getElementById("mY0").textContent = fmt(r.y0 * 1000, 3);
+      document.getElementById("mT0").textContent = fmt(r.theta0 * 1000, 3);
+      document.getElementById("mMmax").textContent = fmt(Math.abs(r.maxM.val), 2);
+      document.getElementById("mMmaxZ").textContent = "kNm a z=" + fmt(r.maxM.z, 2) + " m";
+      document.getElementById("mVmax").textContent = fmt(Math.abs(r.maxV.val), 2);
+      document.getElementById("mVmaxZ").textContent = "kN a z=" + fmt(r.maxV.z, 2) + " m";
+      document.getElementById("mTchar").textContent = fmt(r.T, 3);
+      document.getElementById("mLratio").textContent = "m — L/T=" + fmt(r.Lratio, 2);
+
+      let statusClass = "ok";
+      const tipo = r.pileType === "steel" ? "palo/profilo metallico infisso" : (r.pileType === "ca" ? "palo circolare in c.a." : "elemento generico");
+      const applicazione = r.loadAtTop
+        ? "Azioni applicate in sommità al tratto fuori terra, a z=" + fmt(r.zTop, 3) + " m; tratto fuori terra=" + fmt(r.hFree, 3) + " m. Al piano campagna l'effetto equivalente del braccio è circa H·e=" + fmt(r.H * r.ecc, 2) + " kNm."
+        : (Math.abs(r.ecc) < 1e-12
+            ? "Azioni applicate al piano campagna, senza tratto fuori terra."
+            : "Nessun tratto fuori terra modellato perché e è positiva; l'eccentricità è trattata come momento equivalente al piano campagna.");
+      let message = "Calcolo eseguito (" + tipo + ", " + r.sectionDescription + "). " + applicazione + " EJ_eff=" + fmt(r.EJ, 0) + " kNm²; B=" + fmt(r.B, 3) + " m; J=" + fmt(r.J, 6) + " m⁴; n_h,eq=a_h·B=" + fmt(r.nhEq, 0) + " kN/m³; M_eq=H·e+M_app=" + fmt(r.M0, 2) + " kNm.";
+      const tipRatioY = Math.abs(r.yTip) / Math.max(Math.abs(r.maxY.val), 1e-12);
+      const tipRatioTheta = Math.abs(r.thetaTip) / Math.max(Math.abs(r.maxTheta.val), 1e-12);
+      if (r.Lratio < 4.0 || tipRatioY > 0.05 || tipRatioTheta > 0.05) {
+        statusClass = "warn";
+        message += " Attenzione: con punta libera gli effetti alla base non risultano del tutto smorzati. Valuta una lunghezza maggiore o controlla che la profondità modellata sia sufficiente.";
+      }
+      const calcStatus = document.getElementById("calcStatus");
+      calcStatus.className = "status " + statusClass;
+      calcStatus.textContent = message;
+
+      plotProfile("chartY", r.samples.map(s => ({ z: s.z, x: s.y_mm })), "y [mm]");
+      plotProfile("chartTheta", r.samples.map(s => ({ z: s.z, x: s.theta_mrad })), "θ [mrad]");
+      plotProfile("chartV", r.samples.map(s => ({ z: s.z, x: s.V })), "V [kN]");
+      plotProfile("chartM", r.samples.map(s => ({ z: s.z, x: s.M })), "M [kNm]");
+      updateTable(r);
+    }
+
+    function niceTick(value) {
+      if (!isFinite(value) || value === 0) return 1;
+      const exp = Math.floor(Math.log10(Math.abs(value)));
+      const f = Math.abs(value) / Math.pow(10, exp);
+      let nf;
+      if (f <= 1) nf = 1;
+      else if (f <= 2) nf = 2;
+      else if (f <= 5) nf = 5;
+      else nf = 10;
+      return nf * Math.pow(10, exp);
+    }
+
+    function plotProfile(containerId, data, xlabel) {
+      const container = document.getElementById(containerId);
+      const width = Math.max(container.clientWidth, 320);
+      const height = Math.max(container.clientHeight, 320);
+      const padL = 62, padR = 18, padT = 18, padB = 48;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+      const zs = data.map(d => d.z);
+      const xs = data.map(d => d.x).filter(x => isFinite(x));
+      const zMin = Math.min(...zs), zMax = Math.max(...zs);
+      let maxAbs = Math.max(...xs.map(x => Math.abs(x)), 1e-9);
+      let stepX = niceTick(maxAbs / 2);
+      let xMax = Math.ceil(maxAbs / stepX) * stepX;
+      let xMin = -xMax;
+      if (xMax === 0) xMax = 1;
+      const xScale = x => padL + (x - xMin) / (xMax - xMin) * plotW;
+      const zScale = z => padT + (z - zMin) / (zMax - zMin) * plotH;
+      const svg = [];
+      svg.push(`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${xlabel}">`);
+
+      for (let i = -2; i <= 2; i++) {
+        const xVal = i * xMax / 2;
+        const x = xScale(xVal);
+        const major = i === 0;
+        svg.push(`<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT+plotH}" stroke="${major ? '#98a2b3' : '#eaecf0'}" stroke-width="${major ? 1.4 : 1}" />`);
+        svg.push(`<text x="${x}" y="${height-22}" text-anchor="middle" font-size="11" fill="#667085">${fmt(xVal, 2)}</text>`);
+      }
+
+      const depthStep = niceTick((zMax - zMin) / 5);
+      const firstDepth = Math.ceil(zMin / depthStep) * depthStep;
+      for (let zVal = firstDepth; zVal <= zMax + 1e-9; zVal += depthStep) {
+        const y = zScale(zVal);
+        svg.push(`<line x1="${padL}" y1="${y}" x2="${padL+plotW}" y2="${y}" stroke="#eaecf0" stroke-width="1" />`);
+        svg.push(`<text x="${padL-10}" y="${y+4}" text-anchor="end" font-size="11" fill="#667085">${fmt(zVal, 2)}</text>`);
+      }
+
+      if (zMin < 0 && zMax > 0) {
+        const yg = zScale(0);
+        svg.push(`<line x1="${padL}" y1="${yg}" x2="${padL+plotW}" y2="${yg}" stroke="#111827" stroke-width="1.6" stroke-dasharray="5 4" />`);
+        svg.push(`<text x="${padL+6}" y="${yg-6}" text-anchor="start" font-size="11" fill="#111827">piano campagna</text>`);
+      }
+
+      svg.push(`<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="none" stroke="#d0d5dd" />`);
+
+      function drawSegment(points, color) {
+        if (points.length < 2) return;
+        const pts = points.map(d => `${xScale(d.x)},${zScale(d.z)}`).join(" ");
+        svg.push(`<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />`);
+      }
+
+      const above = data.filter(d => d.z <= 1e-12);
+      const embedded = data.filter(d => d.z >= -1e-12);
+      drawSegment(above, "#d92d20");
+      drawSegment(embedded, "#2457c5");
+
+      if (data.length > 0) {
+        const head = data[0], tip = data[data.length - 1];
+        svg.push(`<circle cx="${xScale(head.x)}" cy="${zScale(head.z)}" r="3.2" fill="#111827" />`);
+        svg.push(`<circle cx="${xScale(tip.x)}" cy="${zScale(tip.z)}" r="2.5" fill="#667085" />`);
+      }
+
+      svg.push(`<text x="${padL + plotW/2}" y="${height-4}" text-anchor="middle" font-size="12" fill="#344054">${xlabel}</text>`);
+      svg.push(`<text x="14" y="${padT + plotH/2}" transform="rotate(-90 14 ${padT + plotH/2})" text-anchor="middle" font-size="12" fill="#344054">coordinata z [m]</text>`);
+      svg.push(`</svg>`);
+      container.innerHTML = svg.join("");
+    }
+
+    function updateTable(r) {
+      const tbody = document.querySelector("#resultTable tbody");
+      tbody.innerHTML = "";
+      const targetRows = 36;
+      const step = Math.max(1, Math.round(r.nodes.length / targetRows));
+      const idxSet = new Set([0, r.groundIndex, r.nodes.length - 1]);
+      for (let i = 0; i < r.nodes.length; i += step) idxSet.add(i);
+      const indices = Array.from(idxSet).filter(i => i >= 0 && i < r.nodes.length).sort((a, b) => a - b);
+      for (const i of indices) {
+        const node = r.nodes[i];
+        let nearest = r.samples[0];
+        let best = Math.abs(nearest.z - node.z);
+        for (const s of r.samples) {
+          const dz = Math.abs(s.z - node.z);
+          if (dz < best) { best = dz; nearest = s; }
+        }
+        const zona = node.z < -1e-12 ? "fuori terra" : (Math.abs(node.z) < 1e-12 ? "piano campagna" : "infisso");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${fmt(node.z, 3)}<br><span style="color:#667085;font-size:11px">${zona}</span></td><td>${fmt(node.y * 1000, 4)}</td><td>${fmt(node.theta * 1000, 4)}</td><td>${fmt(nearest.V, 3)}</td><td>${fmt(nearest.M, 3)}</td><td>${fmt(node.p, 3)}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function downloadCSV() {
+      if (!lastResults) calculate();
+      const r = lastResults;
+      let csv = "z_m,zona,y_m,y_mm,theta_rad,theta_mrad,V_kN,M_kNm,p_terreno_kN_per_m\n";
+      for (const s of r.samples) {
+        const zona = s.z < -1e-12 ? "fuori_terra" : (Math.abs(s.z) < 1e-12 ? "piano_campagna" : "infisso");
+        csv += [Number(s.z).toPrecision(12), zona, Number(s.y).toPrecision(12), Number(s.y_mm).toPrecision(12), Number(s.theta).toPrecision(12), Number(s.theta_mrad).toPrecision(12), Number(s.V).toPrecision(12), Number(s.M).toPrecision(12), Number(s.p).toPrecision(12)].join(",") + "\n";
+      }
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "risultati_palo_matlock_reese_lineare.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function safeCalculate() {
+      const status = document.getElementById("inputStatus");
+      try {
+        calculate();
+        status.className = "status ok";
+        status.textContent = "Calcolo aggiornato.";
+      } catch (err) {
+        status.className = "status bad";
+        status.textContent = err.message;
+        console.error(err);
+      }
+    }
+
+    document.getElementById("runBtn").addEventListener("click", safeCalculate);
+    document.getElementById("csvBtn").addEventListener("click", downloadCSV);
+    document.getElementById("preset").addEventListener("change", e => {
+      if (e.target.value !== "") {
+        document.getElementById("nh").value = e.target.value;
+        safeCalculate();
+      }
+    });
+    document.getElementById("pileType").addEventListener("change", () => { updateModeVisibility(); safeCalculate(); });
+    document.getElementById("Dca").addEventListener("change", () => { updateCAJFromD(true); safeCalculate(); });
+    document.getElementById("steelFamily").addEventListener("change", () => { populateSteelProfiles(); safeCalculate(); });
+    document.getElementById("steelProfile").addEventListener("change", () => { applySteelProfile(); safeCalculate(); });
+    document.getElementById("steelAxis").addEventListener("change", () => { applySteelProfile(); safeCalculate(); });
+
+    const inputIds = [
+      "L", "Eca", "Jca", "ejFactorCa", "Esteel", "Bsteel", "Jsteel",
+      "Bgeneric", "Egeneric", "Jgeneric", "ejFactorGeneric",
+      "nh", "H", "ecc", "Madd", "nEl", "headCondition"
+    ];
+    inputIds.forEach(id => document.getElementById(id).addEventListener("change", safeCalculate));
+    window.addEventListener("resize", () => { if (lastResults) updateUI(lastResults); });
+    populateSteelProfiles();
+    updateCAJFromD(true);
+    updateModeVisibility();
+    safeCalculate();
+  </script>
+</body>
+</html>
